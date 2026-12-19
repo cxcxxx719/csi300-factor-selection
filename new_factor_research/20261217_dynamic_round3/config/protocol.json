@@ -1,0 +1,26 @@
+{
+  "run": "20261217_dynamic_round3",
+  "inputs": "Read-only round 1 frozen factor panel, close labels, cash execution marks and calendar. Local snapshot price-index OHLC. H00300 round 1 opening/closing marks.",
+  "last_data_date": "2022-12-31",
+  "full_book": "2019-03-01 open to 2022-12-01 open (45 holdings)",
+  "common_ready_book": "Open after first ledger signal where D1 and D2 have 12 usable historical months and both RSRS series are ready; start a fresh portfolio for every strategy, keeping already known training/state.",
+  "rsrs_ready_book": "Additional C28/D5-only comparison starting at the opening after the first signal with a fully warmed RSRS. Each strategy starts with a fresh ledger.",
+  "common_pool": "All 15 standardized factor values available at signal. Native pool differs by current selected factors. Signal eligibility takes no future labels.",
+  "cost": "Buy 13 bp, sell 23 bp, benchmark H00300 same open marks, zero cash return, 1m CNY, final open mark",
+  "D1": {
+    "groups": {"trend": ["MOM", "RMOM"], "cash": ["CFQ", "CFOM"], "supplement": ["BP", "EP", "REV20", "IVOL60", "SIZE", "ABTURN"]},
+    "defaults": {"trend": "RMOM", "cash": "CFOM", "supplement": "REV20"},
+    "history": "Exactly last 12 realized one-month signals; label endpoint strictly before decision signal. Every monthly IC calculated on common stocks across all 10 candidates, at least five, no skipped months. Sample std, fixed configured order for ties.",
+    "fallback": "When no finite positive ICIR in a group, keep its last usable factor or use C28 default if there is no prior available selection."
+  },
+  "D2": {
+    "factors": ["RMOM", "CFOM", "REV20"],
+    "history": "Exactly last 12 realized monthly rank-IC vectors on same valid C28 stocks, label endpoint strictly before decision, sample covariance",
+    "optimization": "0.5 sample covariance + 0.5 diagonal, minimal ridge if needed. Nonnegative weights sum to one. Positive-mu transformation to convex variance minimization. Output blend 50% optimized and 50% equal. Equal fallback if history, mean or optimizer invalid."
+  },
+  "D3": "Use actual known positions before a signal executes. Retain currently held eligible C28 stocks in rank 1–40, then add by score to 30. Trade only at next open. Target W0.",
+  "D4": "Compare C28 plus strongest eligible independent D1-D3 result, when warranted, under W0/W1 on identical target lists from each W0 run. W1 uses as-of signal inverse of 60-day sample volatility, >=54 observations, whole-basket W0 fallback.",
+  "D5": "Local 000300 high/low, N=18, prior M=1100 beta sample z-score, opt=z times beta. 0.7/-0.7 thresholds and forward-persisted daily states. At monthly close set next-open target equity to 100/70% or 100/0% as configured. Prewarm full. No R squared term.",
+  "diagnostics": "Prediction label is monthly close return. Development/validation labels end within split. D3 and D5 use C28 selection scores. Opening books report 2019–2020, 2021–2022 and annual slices. Same-sample paired statistics use Newey–West lag 3.",
+  "scope": "Only independent D1/D2/D3/D5 before D4. A combined experimental strategy needs independent material gains in both pools and supporting subperiod evidence. Otherwise stop after independent tests and W1 comparison."
+}

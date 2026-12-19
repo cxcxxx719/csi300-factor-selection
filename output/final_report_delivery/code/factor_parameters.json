@@ -1,0 +1,14 @@
+{
+  "start": "2016-01",
+  "development_end": "2020-12",
+  "validation_end": "2022-12",
+  "min_listing_days": 120,
+  "winsor_quantiles": [
+    0.01,
+    0.99
+  ],
+  "growth_small_base_cny": 1000000,
+  "growth_high_flag": 10,
+  "market_regime_months": 6,
+  "market_regime_threshold": 0.1
+}

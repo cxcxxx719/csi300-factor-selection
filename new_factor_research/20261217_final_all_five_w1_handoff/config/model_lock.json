@@ -1,0 +1,13 @@
+{
+  "status": "User selected final model",
+  "name": "五因子季度滚动评分 + 限权 W1",
+  "factors": ["RMOM","BP","REV20","CFQ","CFOM"],
+  "principal_pool": "shared_5 (eligible historical constituents with all five score inputs)",
+  "comparison_pool": "all_15 (signal-time all-15 complete)",
+  "scoring": {"neutral": 0.2, "months": 12, "agreeing_votes": 8, "frequency": "quarter-end signal", "evidence": "all-15 paired Rank IC up versus down perturbation, net factor-weight shift 1/12 at tested factor, offset equally in other four", "formula": "0.2 + (vote - average vote) * 5 / 96", "voting": "strictly already realized labels only"},
+  "portfolio": {"size": 30, "weighting": "proportional inverse volatility subject to simultaneous floor and cap", "vol_window": 60, "min_vol_returns": 54, "floor": 0.016666666666666666, "cap": 0.05, "missing_vol_fallback": "entire basket equal", "buy_fee": 0.0013, "sell_fee": 0.0023, "starting_nav": 1000000, "cash_rate": 0, "sampling": "month-end signal then next trade open", "termination": "opening mark, no additional liquidation"},
+  "benchmark": "H00300 opening as originally aligned",
+  "periods": {"2019–2022": ["2019-03-01","2022-12-01",45], "2023–2025": ["2023-01-03","2025-12-01",35]},
+  "strategy_attribution": "All 32 subsets with normalized locked weights on the same signal-valid five-factor universe and identical execution, 64 hashed random-order empty books for each segment",
+  "primary_comparators": ["H5 fixed factor scoring + bounded W1","Rolling scoring + W0","H00300"]
+}

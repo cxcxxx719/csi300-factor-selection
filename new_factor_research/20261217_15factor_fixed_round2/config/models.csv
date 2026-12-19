@@ -1,0 +1,13 @@
+model,factors,paired_base,added_factor,role
+C25,RMOM+CFOM+BP,C08,BP,new
+C26,RMOM+CFOM+IVOL60,C08,IVOL60,new
+C27,RMOM+CFOM+ABTURN,C08,ABTURN,new
+C28,RMOM+CFOM+REV20,C08,REV20,new
+C29,MOM+CFOM+IVOL60,C07,IVOL60,new
+C30,MOM+CFOM+BP,C07,BP,new
+MOM,MOM,,,reference
+RMOM,RMOM,,,reference
+C07,MOM+CFOM,,,reference
+C08,RMOM+CFOM,,,reference
+C17,MOM+CFOM+SIZE,,,reference
+C19,BP+CFQ+IVOL60,,,reference
